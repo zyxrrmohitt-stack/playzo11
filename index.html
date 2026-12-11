@@ -516,7 +516,7 @@
                 <div class="list-group custom-card">
                     <label class="list-group-item list-group-item-action d-flex justify-content-between align-items-center interactive-list-item"> <span><i class="bi bi-bell-fill"></i> Notifications</span> <div class="form-check form-switch"> <input class="form-check-input" type="checkbox" role="switch" id="notificationSwitchEl" checked> </div> </label>
                     <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center interactive-list-item" id="matchHistoryBtn">
-                        <span><i class="bi bi-clock-history"></i> Match History</span>
+                        <span><i class="bi bi-clock-history"></i> Match History &amp; Stats</span>
                         <i class="bi bi-chevron-right"></i>
                     </a>
                     <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center interactive-list-item" data-policy="refer"> <span><i class="bi bi-person-plus-fill"></i> Refer & Earn</span> <i class="bi bi-chevron-right"></i> </a>
@@ -693,7 +693,7 @@
         <div class="modal-dialog modal-fullscreen modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title"><i class="bi bi-clock-history"></i> Match History</h5>
+                    <h5 class="modal-title"><i class="bi bi-bar-chart-fill"></i> My Stats &amp; History</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="matchHistoryBodyEl">
@@ -1246,7 +1246,12 @@ https://adixclash.wuaze.com/?i=1`;
         }
 
         async function loadMyContests() { if (!currentUser || !elements.myContestsList) { if(elements.myContestsList) removePlaceholders(elements.myContestsList); if(elements.myContestsList) elements.myContestsList.innerHTML = ''; if (elements.noContestsMessage) elements.noContestsMessage.style.display = 'block'; return; } const joinedIds = Object.keys(userProfile.joinedTournaments || {}); elements.myContestsList.classList.add('placeholder-glow'); elements.myContestsList.innerHTML = `<div class="tournament-card placeholder-glow mb-3"><div class="tournament-card-content"><span class="placeholder col-6"></span><span class="placeholder col-12 mt-2"></span><span class="placeholder col-10 mt-2"></span><div class="d-flex justify-content-between mt-3"><span class="placeholder col-4 h-30"></span><span class="placeholder col-4 h-30"></span></div></div></div>`; if (elements.noContestsMessage) elements.noContestsMessage.style.display = 'none'; if (joinedIds.length === 0) { removePlaceholders(elements.myContestsList); elements.myContestsList.innerHTML = ''; if (elements.noContestsMessage) elements.noContestsMessage.style.display = 'block'; return; } try { const contestPromises = joinedIds.map(id => get(ref(db, `tournaments/${id}`))); const snapshots = await Promise.all(contestPromises); removePlaceholders(elements.myContestsList); elements.myContestsList.innerHTML = ''; const contestCards = []; snapshots.forEach((snapshot, index) => { if (snapshot.exists()) { const t = snapshot.val(); if (t.status === 'upcoming' || t.status === 'ongoing') { const tId = joinedIds[index]; contestCards.push({ startTime: t.startTime || 0, card: createTournamentCardElement(tId, t) }); } } }); contestCards.sort((a, b) => a.startTime - b.startTime); if (contestCards.length > 0) { contestCards.forEach(item => elements.myContestsList.appendChild(item.card)); } else if (elements.noContestsMessage) { elements.noContestsMessage.style.display = 'block'; elements.noContestsMessage.textContent = "No upcoming/ongoing joined contests."; } } catch (e) { console.error("My contests load failed:", e); removePlaceholders(elements.myContestsList); elements.myContestsList.innerHTML = '<p class="text-danger tc">Could not load contests.</p>'; } }
-        function loadWalletData() { if (!currentUser) return; loadRecentTransactions(); }
+        function loadWalletData() {
+            if (!currentUser) return;
+            loadRecentTransactions();
+            // Pick up any paid-but-not-yet-added recharges
+            callPaymentApi('/api/recheck', {}).then(r => { if (r && r.credited > 0) loadRecentTransactions(); }).catch(() => {});
+        }
         function loadProfileData() { if (!currentUser) return; if (userProfile?.displayName) { removePlaceholders(elements.profileName?.closest('.placeholder-glow')); removePlaceholders(elements.profileEmail?.closest('.placeholder-glow')); removePlaceholders(elements.profileTotalMatches?.closest('.placeholder-glow')); removePlaceholders(elements.profileWonMatches?.closest('.placeholder-glow')); removePlaceholders(elements.profileTotalEarnings?.closest('.placeholder-glow')); } }
         function loadEarningsData() { if (!currentUser) return; if (typeof userProfile?.totalEarnings !== 'undefined') removePlaceholders(elements.earningsTotal?.closest('.placeholder-glow')); if (typeof userProfile?.referralEarnings !== 'undefined') removePlaceholders(elements.earningsReferral?.closest('.placeholder-glow')); }
         
@@ -1678,43 +1683,104 @@ https://adixclash.wuaze.com/?i=1`;
             window.open(whatsappUrl, '_blank');
         }
         
+        // ===== My Stats & History =====
+        const escH = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const rs = (n) => '₹' + (Number(n) || 0).toFixed(2);
+        const txLabel = {
+            deposit: 'Deposit', signup_bonus: 'Welcome Bonus', tournament_join: 'Entry Fee',
+            join_failed_refund: 'Refund', withdraw_request: 'Withdrawal', withdraw_failed_refund: 'Withdrawal Refund'
+        };
+
         async function loadMatchHistory() {
             if (!currentUser || !elements.matchHistoryModalInstance) return;
-            
-            elements.matchHistoryBodyEl.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-accent"></div><p class="mt-2 text-secondary">Loading history...</p></div>';
+            const body = elements.matchHistoryBodyEl;
+            body.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-accent"></div><p class="mt-2 text-secondary">Loading stats...</p></div>';
             elements.matchHistoryModalInstance.show();
-            
             try {
-                const historyRef = ref(db, `users/${currentUser.uid}/matchHistory`);
-                const snapshot = await get(historyRef);
-                
-                if (!snapshot.exists()) {
-                    elements.matchHistoryBodyEl.innerHTML = '<p class="text-center text-secondary p-4">You haven\'t played any matches yet.</p>';
-                    return;
-                }
-                
-                const historyData = snapshot.val();
-                const sortedHistory = Object.values(historyData).sort((a,b) => (b.date || 0) - (a.date || 0));
+                const uid = currentUser.uid;
+                const [histSnap, txSnap] = await Promise.all([
+                    get(ref(db, `users/${uid}/matchHistory`)),
+                    get(query(ref(db, `transactions/${uid}`), limitToLast(200)))
+                ]);
+                const matches = Object.values(histSnap.val() || {}).sort((a, b) => (b.date || 0) - (a.date || 0));
+                const txs = Object.values(txSnap.val() || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-                let historyHtml = '';
-                sortedHistory.forEach(match => {
-                    historyHtml += `
-                     <div class="custom-card">
-                         <h5 class="tournament-card-title mb-2">${match.tournamentName || 'Tournament'}</h5>
-                         <p class="small text-secondary mb-3">${formatFullDateTime(match.date)}</p>
-                         <div class="d-flex justify-content-around text-center">
-                            <div><span class="text-secondary small d-block">Rank</span><strong class="h5">#${match.rank || 'N/A'}</strong></div>
-                            <div><span class="text-secondary small d-block">Kills</span><strong class="h5">${match.kills ?? 'N/A'}</strong></div>
-                            <div><span class="text-secondary small d-block">Winnings</span><strong class="h5 text-success">₹${(match.earnings || 0).toFixed(2)}</strong></div>
-                         </div>
-                     </div>
-                    `;
-                });
-                elements.matchHistoryBodyEl.innerHTML = historyHtml;
+                // Pending = joined tournaments that are not finished yet
+                const joinedIds = Object.keys(userProfile.joinedTournaments || {});
+                const tSnaps = await Promise.all(joinedIds.map(id => get(ref(db, `tournaments/${id}`)).catch(() => null)));
+                const pending = tSnaps.filter(t => t && t.exists() && ['upcoming', 'ongoing'].includes(t.val().status))
+                    .map(t => t.val()).sort((a, b) => (a.startTime || 0) - (b.startTime || 0));
 
+                // Numbers
+                const totalMatches = matches.length;
+                const totalWins = matches.filter(m => (Number(m.earnings) || 0) > 0).length;
+                const totalLosses = totalMatches - totalWins;
+                const totalEarnings = matches.reduce((sum, m) => sum + (Number(m.earnings) || 0), 0);
+                const totalEntryFees = txs.filter(t => t.type === 'tournament_join').reduce((sum, t) => sum + Math.abs(Number(t.amount) || 0), 0);
+                const refunds = txs.filter(t => /refund/i.test(t.type || '') && !/^withdraw/i.test(t.type || ''));
+                const totalRefunds = refunds.reduce((sum, t) => sum + Math.abs(Number(t.amount) || 0), 0);
+                const net = totalEarnings + totalRefunds - totalEntryFees;
+                const moneyTx = txs.filter(t => /deposit|withdraw/i.test(t.type || ''));
+
+                const stat = (label, value, cls = '') => `<div class="col-6 col-md-4"><div class="custom-card text-center py-3 mb-0 h-100"><span class="text-secondary small d-block">${label}</span><strong class="h5 ${cls}">${value}</strong></div></div>`;
+                const empty = (msg) => `<p class="text-center text-secondary p-4 mb-0">${msg}</p>`;
+                const txRow = (t) => {
+                    const amt = Number(t.amount) || 0;
+                    return `<div class="custom-card d-flex justify-content-between align-items-center py-2 mb-2">
+                        <div><strong class="d-block">${escH(txLabel[t.type] || t.type || 'Transaction')}</strong>
+                        <span class="small text-secondary">${escH(t.description || '')}</span>
+                        <span class="small text-secondary d-block">${t.timestamp ? formatFullDateTime(t.timestamp) : ''}</span></div>
+                        <strong class="${amt >= 0 ? 'text-success' : 'text-danger'}">${amt >= 0 ? '+' : '-'}${rs(Math.abs(amt))}</strong></div>`;
+                };
+
+                const matchesHtml = matches.length ? matches.map(m => `
+                    <div class="custom-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="tournament-card-title mb-1">${escH(m.tournamentName || 'Tournament')}</h5>
+                            <span class="badge ${(Number(m.earnings) || 0) > 0 ? 'bg-success' : 'bg-secondary'}">${(Number(m.earnings) || 0) > 0 ? 'WON' : 'LOST'}</span>
+                        </div>
+                        <p class="small text-secondary mb-3">${formatFullDateTime(m.date)}</p>
+                        <div class="d-flex justify-content-around text-center">
+                            <div><span class="text-secondary small d-block">Rank</span><strong class="h5">#${escH(m.rank || 'N/A')}</strong></div>
+                            <div><span class="text-secondary small d-block">Kills</span><strong class="h5">${escH(m.kills ?? 'N/A')}</strong></div>
+                            <div><span class="text-secondary small d-block">Winnings</span><strong class="h5 text-success">${rs(m.earnings)}</strong></div>
+                        </div>
+                    </div>`).join('') : empty("You haven't played any matches yet.");
+
+                const pendingHtml = pending.length ? pending.map(t => `
+                    <div class="custom-card d-flex justify-content-between align-items-center py-2 mb-2">
+                        <div><strong class="d-block">${escH(t.name || 'Tournament')}</strong>
+                        <span class="small text-secondary">${t.startTime ? formatFullDateTime(t.startTime) : ''}</span></div>
+                        <div class="text-end"><span class="badge ${t.status === 'ongoing' ? 'bg-warning text-dark' : 'bg-info text-dark'}">${t.status === 'ongoing' ? 'LIVE' : 'UPCOMING'}</span>
+                        <span class="small text-secondary d-block mt-1">Fee ${rs(t.entryFee ?? t.fee)}</span></div>
+                    </div>`).join('') : empty('No pending matches.');
+
+                const tabs = [['m', `Matches (${totalMatches})`, matchesHtml], ['p', `Pending (${pending.length})`, pendingHtml],
+                    ['r', `Refunds (${refunds.length})`, refunds.length ? refunds.map(txRow).join('') : empty('No refunds yet.')],
+                    ['t', 'Transactions', moneyTx.length ? moneyTx.map(txRow).join('') : empty('No deposits or withdrawals yet.')]];
+
+                body.innerHTML = `
+                    <div class="row g-2 mb-3">
+                        ${stat('Total Matches', totalMatches)}
+                        ${stat('Total Wins', totalWins, 'text-success')}
+                        ${stat('Total Losses', totalLosses, 'text-danger')}
+                        ${stat('Total Entry Fees', rs(totalEntryFees))}
+                        ${stat('Total Earnings', rs(totalEarnings), 'text-success')}
+                        ${stat('Net Profit/Loss', (net >= 0 ? '+' : '-') + rs(Math.abs(net)), net >= 0 ? 'text-success' : 'text-danger')}
+                    </div>
+                    <div class="d-flex gap-2 mb-3 overflow-auto" id="statsTabs">
+                        ${tabs.map(([k, label], i) => `<button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-outline-secondary'} flex-shrink-0" data-tab="${k}">${label}</button>`).join('')}
+                    </div>
+                    ${tabs.map(([k, , html], i) => `<div data-pane="${k}" style="${i === 0 ? '' : 'display:none'}">${html}</div>`).join('')}`;
+
+                body.querySelectorAll('#statsTabs button').forEach(btn => btn.addEventListener('click', () => {
+                    body.querySelectorAll('#statsTabs button').forEach(b => b.className = 'btn btn-sm btn-outline-secondary flex-shrink-0');
+                    btn.className = 'btn btn-sm btn-primary flex-shrink-0';
+                    body.querySelectorAll('[data-pane]').forEach(p => p.style.display = p.dataset.pane === btn.dataset.tab ? '' : 'none');
+                }));
             } catch (error) {
-                 console.error("Error loading match history:", error);
-                 elements.matchHistoryBodyEl.innerHTML = `<p class="text-center text-danger p-4">Could not load match history. Error: ${error.message}</p>`;
+                console.error('Error loading stats:', error);
+                body.innerHTML = `<p class="text-center text-danger p-4">Could not load stats. Error: ${escH(error.message)}</p>`;
             }
         }
 
