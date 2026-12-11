@@ -10,17 +10,20 @@ module.exports = async (req, res) => {
   try {
     if (!cache || Date.now() - cachedAt > 30000) {
       const users = Object.values((await db.ref('users').get()).val() || {});
-      const players = users.map(u => ({
-        name: String(u.displayName || u.username || u.name || 'Player').slice(0, 18),
-        earnings: Number(u.totalEarnings) || 0,
-        wins: Number(u.wonMatches) || 0,
-      }));
+      // Same leaderboard as the app: users with leaderboardRank, lowest rank first
+      const top = users.filter(u => u && u.leaderboardRank)
+        .sort((a, b) => a.leaderboardRank - b.leaderboardRank).slice(0, 10)
+        .map(u => ({
+          rank: u.leaderboardRank,
+          name: String(u.displayName || 'Player').slice(0, 18),
+          earnings: Number(u.leaderboardDisplayEarnings) || 0,
+        }));
       cache = {
         totalUsers: users.length,
-        totalWinnings: players.reduce((s, p) => s + p.earnings, 0),
-        totalWins: players.reduce((s, p) => s + p.wins, 0),
-        top: players.filter(p => p.earnings > 0 || p.wins > 0)
-          .sort((a, b) => b.earnings - a.earnings || b.wins - a.wins).slice(0, 10),
+        // Same total the app shows in each wallet: deposit + winning + bonus
+        totalWalletCash: users.reduce((sum, u) => sum + (Number(u && u.depositBalance) || 0)
+          + (Number(u && u.winningCash) || 0) + (Number(u && u.bonusCash) || 0), 0),
+        top,
         updatedAt: Date.now(),
       };
       cachedAt = Date.now();
