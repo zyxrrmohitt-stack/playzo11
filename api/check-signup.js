@@ -14,6 +14,6 @@ module.exports = async (req, res) => {
     });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ message: 'Could not check details' });
+    res.status(500).json({ message: 'Could not check details: ' + (e && e.message ? e.message : 'unknown') });
   }
 };
