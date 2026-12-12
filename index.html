@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="PLAYZO" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Gaming Tournament</title>
+    <title>PLAYZO E-SPORT</title>
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/v04eii.png">
+    <link rel="apple-touch-icon" href="https://files.catbox.moe/v04eii.png">
+    <meta name="theme-color" content="#0f172a">
 
     <!-- Icons and Fonts -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -355,7 +358,7 @@
     <header class="app-header">
         <div class="header-left">
             <button class="header-back-button" id="headerBackBtnEl"><i class="bi bi-arrow-left"></i></button>
-            <img src="https://i.ibb.co/fGCnWrVR/Gemini-Generated-Image-r0kkcsr0kkcsr0kk.png" alt="Logo" class="header-logo" id="appLogoEl">
+            <img src="https://files.catbox.moe/v04eii.png" alt="PLAYZO E-SPORT" class="header-logo" id="appLogoEl">
             <div class="header-title" id="headerTitleContainerEl"> Welcome <span id="headerUserGreetingEl">Guest</span> </div>
             <div class="header-game-title" id="headerGameTitleEl">Game Title</div>
         </div>
@@ -377,7 +380,7 @@
                         <!-- Login Form -->
                         <form id="emailLoginForm">
                             <h2 class="card-title text-center mb-4">Login</h2>
-                            <div class="mb-3"> <label for="loginEmailInputEl" class="form-label">Email</label> <input type="email" class="form-control" id="loginEmailInputEl" placeholder="name@example.com" required> </div>
+                            <div class="mb-3"> <label for="loginEmailInputEl" class="form-label">Email or Mobile Number</label> <input type="text" class="form-control" id="loginEmailInputEl" placeholder="Email or mobile number" autocapitalize="none" required> </div>
                             <div class="mb-3"> <label for="loginPasswordInputEl" class="form-label">Password</label> <input type="password" class="form-control" id="loginPasswordInputEl" placeholder="Password" required> </div>
                             <div id="loginStatusMessageEl" class="alert mt-3" style="display: none;"></div>
                             <div class="d-grid gap-2 mb-3"> <button type="button" class="btn btn-custom btn-custom-primary" id="loginEmailBtnEl">Login</button> <button type="button" class="btn-custom-link btn-sm p-0 text-center d-block" id="showSignupToggleBtnEl">Need an account? Sign Up</button> <a href="#" id="forgotPasswordLinkEl" class="text-center small mt-2 d-block" style="color: var(--text-secondary);">Forgot Password?</a> </div>
@@ -387,6 +390,8 @@
                         <form id="emailSignupForm" style="display: none;">
                             <h2 class="card-title text-center mb-4">Sign Up</h2>
                             <div class="mb-3"> <label for="signupNameInputEl" class="form-label">Name</label> <input type="text" class="form-control" id="signupNameInputEl" placeholder="Enter your name" required> </div>
+                            <div class="mb-3"> <label for="signupUsernameInputEl" class="form-label">Username</label> <input type="text" class="form-control" id="signupUsernameInputEl" placeholder="Choose a username" autocapitalize="none" maxlength="20" required> </div>
+                            <div class="mb-3"> <label for="signupMobileInputEl" class="form-label">Mobile Number</label> <input type="tel" inputmode="numeric" class="form-control" id="signupMobileInputEl" placeholder="10-digit mobile number" maxlength="10" required> </div>
                             <div class="mb-3"> <label for="signupEmailInputEl" class="form-label">Email</label> <input type="email" class="form-control" id="signupEmailInputEl" placeholder="name@example.com" required> </div>
                             <div class="mb-3"> <label for="signupPasswordInputEl" class="form-label">Password (min 6 chars)</label> <input type="password" class="form-control" id="signupPasswordInputEl" placeholder="Password" required minlength="6"> </div>
                             <div class="mb-3"> <label for="signupReferralCodeInputEl" class="form-label">Referral Code (Optional)</label> <input type="text" class="form-control" id="signupReferralCodeInputEl" placeholder="Enter referral code"> </div>
@@ -459,13 +464,9 @@
 
         <!-- Earnings Section -->
         <section id="earnings-section" class="section">
-            <h2 class="section-title">Earnings</h2>
-            <div class="custom-card text-center">
-                <i class="bi bi-coin display-4 text-accent mb-3"></i>
-                <p class="text-secondary mb-4">Track your earnings from tournaments and referrals here.</p>
-                <div class="placeholder-glow"> <p>Total Earned: <strong id="earningsTotalEl"><span class="placeholder col-3"></span></strong></p> <p>From Referrals: <strong id="earningsReferralEl"><span class="placeholder col-3"></span></strong></p> </div>
-                <button class="btn btn-custom btn-custom-link mt-3" id="viewEarningsHistoryBtn">View History</button>
-            </div>
+            <h2 class="section-title">History</h2>
+            <div id="historyPageBody"></div>
+            <div style="display:none"><strong id="earningsTotalEl"></strong><strong id="earningsReferralEl"></strong><button id="viewEarningsHistoryBtn" type="button"></button></div>
         </section>
 
         <!-- Leaderboard Section (NEW) -->
@@ -504,13 +505,13 @@
         <!-- Profile Section -->
         <section id="profile-section" class="section">
             <div class="profile-header-card placeholder-glow">
-                <img src="https://via.placeholder.com/70" alt="Avatar" class="profile-avatar" id="profileAvatarEl">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Avatar" class="profile-avatar" id="profileAvatarEl">
                 <div class="profile-name-container mt-2">
                     <h3 class="profile-name" id="profileNameEl"><span class="placeholder col-6"></span></h3>
                     <button class="edit-name-btn" id="editNameBtnEl"><i class="bi bi-pencil-square"></i></button>
                 </div>
                 <p class="profile-email" id="profileEmailEl"><span class="placeholder col-8"></span></p>
-                <div class="profile-stats w-100"> <div class="stat-item"><strong id="profileTotalMatchesEl"><span class="placeholder col-4"></span></strong><span>Matches Played</span></div> <div class="stat-item"><strong id="profileWonMatchesEl"><span class="placeholder col-4"></span></strong><span>Matches Won</span></div> <div class="stat-item"><strong id="profileTotalEarningsEl"><span class="placeholder col-4"></span></strong><span>Total Winnings</span></div> </div>
+                <div class="profile-stats w-100" style="display:none"> <div class="stat-item"><strong id="profileTotalMatchesEl"><span class="placeholder col-4"></span></strong><span>Matches Played</span></div> <div class="stat-item"><strong id="profileWonMatchesEl"><span class="placeholder col-4"></span></strong><span>Matches Won</span></div> <div class="stat-item"><strong id="profileTotalEarningsEl"><span class="placeholder col-4"></span></strong><span>Total Winnings</span></div> </div>
             </div>
             <div class="profile-links">
                 <div class="list-group custom-card">
@@ -651,7 +652,7 @@
     <!-- Modals -->
     <div class="modal fade" id="policyModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="policyModalTitleEl">Details</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body" id="policyModalBodyEl" style="min-height: 300px;"></div></div></div></div>
     <div class="modal fade" id="addAmountModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="bi bi-wallet-fill me-2"></i> How to Add Amount?</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p>To add amount, pay via UPI/PhonePe to:</p><p class="text-center text-warning"><strong>UPI ID/Number:</strong> <span class="phonepe-number">[!!! YOUR UPI ID/NUMBER HERE !!!]</span></p><p class="mt-3 small"><strong><i class="bi bi-exclamation-triangle-fill text-warning"></i> IMPORTANT:</strong> After payment, contact admin via [!!! ADMIN CONTACT INFO HERE !!!] with registered Email (<strong id="modalUserEmailEl">...</strong>) & payment screenshot. Amount added manually after verification.</p></div><div class="modal-footer"><button type="button" class="btn btn-custom btn-custom-secondary" data-bs-dismiss="modal">Got it</button></div></div></div></div>
-    <div class="modal fade" id="withdrawModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="bi bi-cash-coin me-2"></i> Withdraw Funds</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="small text-secondary">Withdrawable balance: <strong class="text-light" id="withdrawModalBalanceEl">₹0.00</strong></p><div class="mb-3"><label for="withdrawAmountInputEl" class="form-label">Amount (Min ₹<span id="minWithdrawAmountEl">50</span>)</label><input type="number" class="form-control" id="withdrawAmountInputEl" placeholder="Enter amount"></div><div class="mb-3"><label for="withdrawMethodInputEl" class="form-label">Withdrawal Method (UPI/Bank)</label><input type="text" class="form-control" id="withdrawMethodInputEl" placeholder="Enter UPI ID / Bank Details"></div><div id="withdrawStatusMessageEl" class="alert mt-3" style="display: none;"></div></div><div class="modal-footer"><button type="button" class="btn btn-custom btn-custom-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-custom btn-custom-primary" id="submitWithdrawRequestBtnEl">Submit Request</button></div></div></div></div>
+    <div class="modal fade" id="withdrawModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="bi bi-cash-coin me-2"></i> Withdraw Funds</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="small text-secondary">Withdrawable balance: <strong class="text-light" id="withdrawModalBalanceEl">₹0.00</strong></p><div class="mb-3"><label for="withdrawAmountInputEl" class="form-label">Amount (Min ₹<span id="minWithdrawAmountEl">50</span>)</label><input type="number" class="form-control" id="withdrawAmountInputEl" placeholder="Enter amount"></div><div class="mb-3"><label class="form-label">Withdraw via</label><div class="btn-group w-100" role="group"><input type="radio" class="btn-check" name="wdVia" id="wdViaBank" value="bank" checked><label class="btn btn-outline-warning" for="wdViaBank"><i class="bi bi-bank"></i> UPI / Bank</label><input type="radio" class="btn-check" name="wdVia" id="wdViaRedeem" value="redeem"><label class="btn btn-outline-warning" for="wdViaRedeem"><i class="bi bi-gift"></i> Redeem Code</label></div><div id="wdRedeemNote" style="display:none" class="mt-3"><label for="wdRedeemEmail" class="form-label">Email (we will also send your code here)</label><input type="email" class="form-control" id="wdRedeemEmail" placeholder="name@example.com"><p class="small text-secondary mt-2 mb-0">Your redeem code will appear in Wallet &rarr; Recent Transactions (with a Copy button) after we process it.</p></div></div><div class="mb-3" id="withdrawMethodGroup"><label for="withdrawMethodInputEl" class="form-label">Withdrawal Method (UPI/Bank)</label><input type="text" class="form-control" id="withdrawMethodInputEl" placeholder="Enter UPI ID / Bank Details"></div><div id="withdrawStatusMessageEl" class="alert mt-3" style="display: none;"></div></div><div class="modal-footer"><button type="button" class="btn btn-custom btn-custom-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-custom btn-custom-primary" id="submitWithdrawRequestBtnEl">Submit Request</button></div></div></div></div>
     <div class="modal fade" id="matchDetailsModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="matchDetailsModalTitleEl">Match Details</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body" id="matchDetailsModalBodyEl"></div></div></div></div>
     <div class="modal fade" id="idPasswordModalEl" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Room ID & Password</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center"><p class="small text-secondary">ID/Pass shown shortly before match start.</p><div class="my-3 p-3" style="background: var(--primary-bg); border-radius: 8px;"><p class="mb-1">Room ID:</p><h4 id="roomIdDisplayEl" class="text-accent referral-code placeholder-glow d-inline-block"><span class="placeholder col-6"></span></h4><button class="btn btn-sm btn-outline-warning ms-2 copy-btn" data-target="#roomIdDisplayEl" title="Copy Room ID"><i class="bi bi-clipboard"></i></button></div><div class="my-3 p-3" style="background: var(--primary-bg); border-radius: 8px;"><p class="mb-1">Password:</p><h4 id="roomPasswordDisplayEl" class="text-accent referral-code placeholder-glow d-inline-block"><span class="placeholder col-6"></span></h4><button class="btn btn-sm btn-outline-warning ms-2 copy-btn" data-target="#roomPasswordDisplayEl" title="Copy Password"><i class="bi bi-clipboard"></i></button></div><p class="small text-warning"><i class="bi bi-exclamation-triangle"></i> Don't share ID/Password.</p></div></div></div></div>
     <div class="modal fade" id="joinTournamentDetailsModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Enter Your Details to Join</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body">
@@ -766,7 +767,7 @@
         <button class="nav-item active" data-section="home-section"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
         <button class="nav-item" data-section="wallet-section"><i class="bi bi-wallet-fill"></i><span>Wallet</span></button>
         <button class="nav-item" data-section="leaderboard-section"><i class="bi bi-trophy-fill"></i><span>Leaderboard</span></button>
-        <button class="nav-item" data-section="earnings-section"><i class="bi bi-coin"></i><span>Earnings</span></button>
+        <button class="nav-item" data-section="earnings-section"><i class="bi bi-clock-history"></i><span>History</span></button>
         <button class="nav-item" data-section="profile-section"><i class="bi bi-person-fill"></i><span>Profile</span></button>
     </nav>
 
@@ -779,7 +780,7 @@
         // Firebase Imports
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { getDatabase, ref, get, set, update, push, query, orderByChild, equalTo, onValue, runTransaction, off, limitToLast, serverTimestamp, limitToFirst, onChildAdded } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithCustomToken, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDDPz4dMLvGaiK9lA8vqODia6MvaCRWRpk",
@@ -863,6 +864,7 @@ const firebaseConfig = {
         let currentUser = null; let userProfile = {}; let currentSectionId = 'login-section'; let dbListeners = {};
         let swiperInstance; let currentTournamentGameId = null; let appSettings = {};
         let tempReferralCode = null;
+        let tempSignupExtras = null;
         let currentRechargeData = { amount: 0, paymentMethod: null, upiId: null };
         let currentChatListener = null; 
         let currentReply = null; // Holds data for the message being replied to
@@ -972,7 +974,7 @@ https://adixclash.wuaze.com/?i=1`;
          }
          document.addEventListener('click', playClickSound, true);
          // ===== END ADDED =====
-         function showSection(sectionId, backSection = null) { if (!auth || !sectionId || !elements.sections) { console.error("Cannot show section", sectionId); return; } const targetSection = getElement(sectionId); if (!targetSection) { console.error(`Section element "${sectionId}" not found.`); showSection(currentUser ? 'home-section' : 'login-section'); return; } const protectedSections = ['home-section', 'wallet-section', 'earnings-section', 'profile-section', 'tournaments-section', 'recharge-section', 'leaderboard-section']; const isLoggedIn = !!currentUser; if (protectedSections.includes(sectionId) && !isLoggedIn) { showSection('login-section'); return; } if (sectionId === 'login-section' && isLoggedIn) { showSection('home-section'); return; } elements.sections.forEach(sec => sec.classList.remove('active')); targetSection.classList.add('active'); currentSectionId = sectionId; updateHeaderForSection(sectionId, backSection); elements.bottomNavItems.forEach(item => item.classList.toggle('active', item.dataset.section === sectionId)); switch (sectionId) { case 'home-section': loadHomePageData(); break; case 'wallet-section': loadWalletData(); break; case 'profile-section': loadProfileData(); break; case 'earnings-section': loadEarningsData(); break; case 'leaderboard-section': loadLeaderboardData(); break; case 'recharge-section': break; case 'tournaments-section': if(currentTournamentGameId) { const activeTab = querySel('.tournament-tabs .tab-item.active')?.dataset.status || 'upcoming'; filterTournaments(currentTournamentGameId, activeTab); } else { elements.tournamentsListContainer.innerHTML = '<p class="text-secondary text-center mt-4">Select a game from Home page first.</p>'; } break; } if (sectionId === 'login-section') { toggleLoginForm(true); } recordNav(sectionId); window.scrollTo(0, 0); }
+         function showSection(sectionId, backSection = null) { if (!auth || !sectionId || !elements.sections) { console.error("Cannot show section", sectionId); return; } const targetSection = getElement(sectionId); if (!targetSection) { console.error(`Section element "${sectionId}" not found.`); showSection(currentUser ? 'home-section' : 'login-section'); return; } const protectedSections = ['home-section', 'wallet-section', 'earnings-section', 'profile-section', 'tournaments-section', 'recharge-section', 'leaderboard-section']; const isLoggedIn = !!currentUser; if (protectedSections.includes(sectionId) && !isLoggedIn) { showSection('login-section'); return; } if (sectionId === 'login-section' && isLoggedIn) { showSection('home-section'); return; } elements.sections.forEach(sec => sec.classList.remove('active')); targetSection.classList.add('active'); currentSectionId = sectionId; updateHeaderForSection(sectionId, backSection); elements.bottomNavItems.forEach(item => item.classList.toggle('active', item.dataset.section === sectionId)); switch (sectionId) { case 'home-section': loadHomePageData(); break; case 'wallet-section': loadWalletData(); break; case 'profile-section': loadProfileData(); break; case 'earnings-section': loadHistoryPage(); break; case 'leaderboard-section': loadLeaderboardData(); break; case 'recharge-section': break; case 'tournaments-section': if(currentTournamentGameId) { const activeTab = querySel('.tournament-tabs .tab-item.active')?.dataset.status || 'upcoming'; filterTournaments(currentTournamentGameId, activeTab); } else { elements.tournamentsListContainer.innerHTML = '<p class="text-secondary text-center mt-4">Select a game from Home page first.</p>'; } break; } if (sectionId === 'login-section') { toggleLoginForm(true); } recordNav(sectionId); window.scrollTo(0, 0); }
          function updateHeaderForSection(sectionId, backSection = null) { const showBackButton = (sectionId === 'tournaments-section' || sectionId === 'recharge-section'); const defaultTitleVisible = !showBackButton; let gameTitleVisible = (sectionId === 'tournaments-section'); let rechargeTitleVisible = (sectionId === 'recharge-section'); if (elements.headerBackBtn) { elements.headerBackBtn.style.display = showBackButton ? 'inline-block' : 'none'; if(showBackButton) { let targetBackSection = backSection; if (!targetBackSection) { targetBackSection = (sectionId === 'tournaments-section') ? 'home-section' : 'wallet-section'; } elements.headerBackBtn.onclick = () => goBack(targetBackSection); } } if (elements.headerTitleContainer) elements.headerTitleContainer.style.display = defaultTitleVisible ? 'flex' : 'none'; if (elements.headerGameTitle) elements.headerGameTitle.style.display = gameTitleVisible || rechargeTitleVisible ? 'block' : 'none'; if (gameTitleVisible && currentTournamentGameId && elements.headerGameTitle) { const gameName = appSettings?.games?.[currentTournamentGameId]?.name || `Game`; elements.headerGameTitle.textContent = gameName; } else if (rechargeTitleVisible && elements.headerGameTitle) { elements.headerGameTitle.textContent = 'Recharge'; } else if (defaultTitleVisible && elements.headerUserGreeting) { const nameToShow = userProfile?.displayName?.split(' ')[0] || (currentUser ? currentUser.email?.split('@')[0] : 'Guest') || 'Guest'; elements.headerUserGreeting.textContent = nameToShow; } }
          function updateGlobalUI(isLoggedIn) { if (elements.headerWalletChip) { elements.headerWalletChip.style.display = isLoggedIn ? 'flex' : 'none'; if (isLoggedIn) elements.headerWalletChip.onclick = () => showSection('wallet-section'); else elements.headerWalletChip.onclick = null; } if (!isLoggedIn && elements.headerUserGreeting) elements.headerUserGreeting.textContent = 'Guest'; if (!isLoggedIn && elements.headerChipBalance) elements.headerChipBalance.textContent = '0'; elements.bottomNavItems.forEach(item => { const section = item.dataset.section; item.style.display = (section === 'home-section' || isLoggedIn) ? 'flex' : 'none'; }); }
          
@@ -1047,9 +1049,67 @@ https://adixclash.wuaze.com/?i=1`;
         // ############# CODE CHANGE END #############
 
         function toggleLoginForm(showLogin) { if (!elements.emailLoginForm || !elements.emailSignupForm) return; clearStatusMessage(elements.loginStatusMessage); clearStatusMessage(elements.signupStatusMessage); elements.emailLoginForm.style.display = showLogin ? 'block' : 'none'; elements.emailSignupForm.style.display = showLogin ? 'none' : 'block'; elements.emailLoginForm.reset(); elements.emailSignupForm.reset(); }
-        async function signUpWithEmail() { if (!auth) return; const name = elements.signupNameInput.value.trim(); const em = elements.signupEmailInput.value.trim(); const pw = elements.signupPasswordInput.value; if (!name || !em || !pw) { showStatusMessage(elements.signupStatusMessage, 'Name, Email and Password are required.', 'warning'); return; } if (pw.length < 6) { showStatusMessage(elements.signupStatusMessage, 'Password must be at least 6 characters.', 'warning'); return; } showLoader(true); clearStatusMessage(elements.signupStatusMessage); try { tempReferralCode = elements.signupReferralCodeInput.value.trim(); const cred = await createUserWithEmailAndPassword(auth, em, pw); await update(ref(db, `users/${cred.user.uid}`), { displayName: name }); } catch (e) { console.error("Signup Error:", e); let m = `Signup failed.`; switch (e.code) { case 'auth/email-already-in-use': m = 'Email already registered.'; break; case 'auth/weak-password': m = 'Password too weak.'; break; case 'auth/invalid-email': m = 'Invalid email.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; default: m = `Error: ${e.message}`; } showStatusMessage(elements.signupStatusMessage, m, 'danger'); } finally { showLoader(false); } }
-        async function loginWithEmail() { if (!auth) return; const em = elements.loginEmailInput.value.trim(); const pw = elements.loginPasswordInput.value; if (!em || !pw) { showStatusMessage(elements.loginStatusMessage, 'Enter email & password.', 'warning'); return; } showLoader(true); clearStatusMessage(elements.loginStatusMessage); try { await signInWithEmailAndPassword(auth, em, pw); } catch (e) { console.error("Login Error:", e); let m = `Login failed.`; switch (e.code) { case 'auth/user-not-found': case 'auth/wrong-password': case 'auth/invalid-credential': m = 'Invalid email or password.'; break; case 'auth/invalid-email': m = 'Invalid email format.'; break; case 'auth/too-many-requests': m = 'Too many attempts. Reset pass or wait.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; case 'auth/user-disabled': m = 'Account disabled.'; break; default: m = `Error: ${e.message}`; } showStatusMessage(elements.loginStatusMessage, m, 'danger'); } finally { showLoader(false); } }
-        async function resetPassword() { if (!auth) return; const em = elements.loginEmailInput.value.trim(); if (!em) { showStatusMessage(elements.loginStatusMessage, 'Enter email for password reset.', 'warning'); return; } showLoader(true); clearStatusMessage(elements.loginStatusMessage); try { await sendPasswordResetEmail(auth, em); showStatusMessage(elements.loginStatusMessage, 'Password reset email sent! Check inbox/spam.', 'success', false); } catch (e) { console.error("Reset Pass Error:", e); let m = `Failed to send email.`; switch (e.code) { case 'auth/user-not-found': case 'auth/invalid-email': m = 'Email not found.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; default: m = `Error: ${e.message}`; } showStatusMessage(elements.loginStatusMessage, m, 'danger'); } finally { showLoader(false); } }
+        function normalizeMobile(v) { let d = String(v || '').replace(/\D/g, ''); if (d.length > 10) d = d.slice(-10); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+        async function callPublicApi(path, body) {
+            const res = await fetch(PAYMENT_API_BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { const err = new Error(data.message || 'Server error'); err.code = res.status === 401 ? 'auth/invalid-credential' : 'server/error'; throw err; }
+            return data;
+        }
+        async function signUpWithEmail() {
+            if (!auth) return;
+            const name = elements.signupNameInput.value.trim();
+            const username = (document.getElementById('signupUsernameInputEl')?.value || '').trim();
+            const mobile = normalizeMobile(document.getElementById('signupMobileInputEl')?.value);
+            const em = elements.signupEmailInput.value.trim(); const pw = elements.signupPasswordInput.value;
+            const warn = (m) => showStatusMessage(elements.signupStatusMessage, m, 'warning');
+            if (!name || !username || !em || !pw) { warn('Name, Username, Mobile Number, Email and Password are required.'); return; }
+            if (!/^[A-Za-z0-9._]{3,20}$/.test(username)) { warn('Username must be 3-20 letters, numbers, dot or underscore.'); return; }
+            if (!mobile) { warn('Enter a valid 10-digit mobile number.'); return; }
+            if (pw.length < 6) { warn('Password must be at least 6 characters.'); return; }
+            showLoader(true); clearStatusMessage(elements.signupStatusMessage);
+            try {
+                const chk = await callPublicApi('/api/check-signup', { mobile, username });
+                if (chk.mobileTaken) { warn('This mobile number is already registered.'); return; }
+                if (chk.usernameTaken) { warn('This username is already taken. Try another.'); return; }
+                tempReferralCode = elements.signupReferralCodeInput.value.trim();
+                tempSignupExtras = { username, mobile };
+                const cred = await createUserWithEmailAndPassword(auth, em, pw);
+                await update(ref(db, `users/${cred.user.uid}`), { displayName: name, username, usernameLower: username.toLowerCase(), mobile });
+            } catch (e) {
+                console.error("Signup Error:", e); tempSignupExtras = null;
+                let m = `Signup failed.`;
+                switch (e.code) { case 'auth/email-already-in-use': m = 'Email already registered.'; break; case 'auth/weak-password': m = 'Password too weak.'; break; case 'auth/invalid-email': m = 'Invalid email.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; case 'server/error': m = 'Could not verify your details. Please try again.'; break; default: m = `Error: ${e.message}`; }
+                showStatusMessage(elements.signupStatusMessage, m, 'danger');
+            } finally { showLoader(false); }
+        }
+        async function loginWithEmail() {
+            if (!auth) return;
+            const idv = elements.loginEmailInput.value.trim(); const pw = elements.loginPasswordInput.value;
+            if (!idv || !pw) { showStatusMessage(elements.loginStatusMessage, 'Enter email or mobile number & password.', 'warning'); return; }
+            showLoader(true); clearStatusMessage(elements.loginStatusMessage);
+            try {
+                if (idv.includes('@')) { await signInWithEmailAndPassword(auth, idv, pw); }
+                else {
+                    const mobile = normalizeMobile(idv); if (!mobile) { const err = new Error('bad'); err.code = 'auth/invalid-credential'; throw err; }
+                    const r = await callPublicApi('/api/login-mobile', { mobile, password: pw });
+                    await signInWithCustomToken(auth, r.token);
+                }
+            } catch (e) {
+                console.error("Login Error:", e);
+                let m = `Login failed.`;
+                switch (e.code) { case 'auth/user-not-found': case 'auth/wrong-password': case 'auth/invalid-credential': m = 'Invalid email/mobile number or password.'; break; case 'auth/invalid-email': m = 'Invalid email format.'; break; case 'auth/too-many-requests': m = 'Too many attempts. Reset pass or wait.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; case 'auth/user-disabled': m = 'Account disabled.'; break; default: m = `Error: ${e.message}`; }
+                showStatusMessage(elements.loginStatusMessage, m, 'danger');
+            } finally { showLoader(false); }
+        }
+        async function resetPassword() {
+            if (!auth) return; const em = elements.loginEmailInput.value.trim();
+            if (!em || !em.includes('@')) { showStatusMessage(elements.loginStatusMessage, 'Enter your email address above to reset the password.', 'warning'); return; }
+            showLoader(true); clearStatusMessage(elements.loginStatusMessage);
+            try { await sendPasswordResetEmail(auth, em); showStatusMessage(elements.loginStatusMessage, 'Password reset email sent! Check inbox/spam.', 'success', false); }
+            catch (e) { console.error("Reset Pass Error:", e); let m = `Failed to send email.`; switch (e.code) { case 'auth/user-not-found': case 'auth/invalid-email': m = 'Email not found.'; break; case 'auth/network-request-failed': m = 'Network error.'; break; default: m = `Error: ${e.message}`; } showStatusMessage(elements.loginStatusMessage, m, 'danger'); }
+            finally { showLoader(false); }
+        }
         async function logoutUser() { if (!auth) return; try { showLoader(true); await signOut(auth); } catch (e) { console.error("Sign Out Error:", e); alert(`Logout failed: ${e.message}`); showLoader(false); } }
         
         async function handleAuthStateChange(user) {
@@ -1057,6 +1117,7 @@ https://adixclash.wuaze.com/?i=1`;
              showLoader(true);
              detachAllDbListeners(); currentUser = user;
              const referralCodeFromSignup = tempReferralCode; tempReferralCode = null;
+             const signupExtras = tempSignupExtras; tempSignupExtras = null;
              
              if (user) {
                  const userRef = ref(db, 'users/' + user.uid);
@@ -1078,7 +1139,8 @@ https://adixclash.wuaze.com/?i=1`;
                              totalMatches: 0, wonMatches: 0, totalEarnings: 0, referralEarnings: 0, createdAt: serverTimestamp(),
                              referralCode: generateReferralCode(), joinedTournaments: {}, isAdmin: false,
                              lastCheckedNotifications: Date.now(),
-                             lastLogin: serverTimestamp()
+                             lastLogin: serverTimestamp(),
+                             ...(signupExtras ? { username: signupExtras.username, usernameLower: signupExtras.username.toLowerCase(), mobile: signupExtras.mobile } : {})
                          };
 
                          if (referralCodeFromSignup) {
@@ -1138,7 +1200,7 @@ https://adixclash.wuaze.com/?i=1`;
                 const snapshot = await get(settingsRef);
                 if (snapshot.exists()) {
                     appSettings = snapshot.val() || {};
-                    if (appSettings.logoUrl && elements.appLogo) elements.appLogo.src = appSettings.logoUrl;
+                    
                     if (appSettings.minWithdraw && elements.minWithdrawAmount) elements.minWithdrawAmount.textContent = appSettings.minWithdraw;
                     
                     if (appSettings.theme) {
@@ -1269,50 +1331,24 @@ https://adixclash.wuaze.com/?i=1`;
             emptyMsgEl.style.display = 'none';
 
             try {
-                const leaderboardQuery = query(ref(db, 'users'), orderByChild('leaderboardRank'), limitToFirst(100));
-                const snapshot = await get(leaderboardQuery);
-
+                const res = await callPaymentApi('/api/leaderboard', {});
+                const players = res.items || [];
                 removePlaceholders(listEl);
                 listEl.innerHTML = '';
-                
-                if (!snapshot.exists()) {
-                    emptyMsgEl.style.display = 'block';
-                    return;
-                }
-
-                const leaderboardData = [];
-                snapshot.forEach(childSnapshot => {
-                    const user = childSnapshot.val();
-                    if (user && user.leaderboardRank) {
-                        leaderboardData.push(user);
-                    }
-                });
-                
-                leaderboardData.sort((a, b) => a.leaderboardRank - b.leaderboardRank);
-
-                if (leaderboardData.length === 0) {
-                    emptyMsgEl.style.display = 'block';
-                    return;
-                }
-
-                leaderboardData.forEach(user => {
-                    const displayName = user.displayName || user.email?.split('@')[0] || 'User';
-                    const photoURL = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=1E293B&color=E2E8F0&bold=true&size=45`;
-                    const displayEarnings = user.leaderboardDisplayEarnings || 0; 
-                    
+                if (players.length === 0) { emptyMsgEl.style.display = 'block'; return; }
+                players.forEach(p => {
+                    const nm = escH(p.name || 'Player');
+                    const photo = p.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name || 'P')}&background=1E293B&color=E2E8F0&bold=true&size=45`;
+                    const mine = currentUser && userProfile && (userProfile.displayName === p.name);
                     const itemEl = document.createElement('div');
                     itemEl.className = 'leaderboard-item';
                     itemEl.innerHTML = `
-                        <div class="leaderboard-rank">#${user.leaderboardRank}</div>
-                        <img src="${photoURL}" alt="${displayName}" class="leaderboard-avatar">
-                        <div class="leaderboard-user-info">
-                            <div class="leaderboard-name">${displayName}</div>
-                        </div>
-                        <div class="leaderboard-earnings">₹${displayEarnings.toLocaleString('en-IN')}</div>
-                    `;
+                        <div class="leaderboard-rank">#${p.rank}</div>
+                        <img src="${escH(photo)}" alt="${nm}" class="leaderboard-avatar">
+                        <div class="leaderboard-user-info"><div class="leaderboard-name">${nm}</div></div>
+                        <div class="leaderboard-earnings">₹${Number(p.total || 0).toLocaleString('en-IN')}</div>`;
                     listEl.appendChild(itemEl);
                 });
-
             } catch(error) {
                  console.error("Error loading leaderboard:", error);
                  listEl.innerHTML = `<p class="text-center text-danger">Could not load leaderboard. ${error.message}</p>`;
@@ -1320,9 +1356,11 @@ https://adixclash.wuaze.com/?i=1`;
         }
         
         async function recordTransaction(userId, type, amount, description, details = {}) { if (!userId) return; const transactionRef = ref(db, `transactions/${userId}`); const newTransaction = { type, amount, description, timestamp: serverTimestamp(), ...details }; try { await push(transactionRef, newTransaction); console.log(`Transaction recorded: ${type}, Amount: ${amount}`); } catch (e) { console.error("Transaction record failed:", e); } }
-        async function loadRecentTransactions() { if (!currentUser || !elements.recentTransactionsList) return; const limit = 5; elements.recentTransactionsList.innerHTML = ''; elements.recentTransactionsList.classList.add('placeholder-glow'); for (let i = 0; i < 3; i++) elements.recentTransactionsList.innerHTML += `<div class="custom-card p-2 mb-2 placeholder-glow"><div class="d-flex justify-content-between"><span class="placeholder col-5 h-16"></span><span class="placeholder col-3 h-16"></span></div><div class="small text-secondary mt-1"><span class="placeholder col-6 h-14"></span></div></div>`; if (elements.noTransactionsMessage) { elements.noTransactionsMessage.style.display = 'block'; elements.noTransactionsMessage.textContent = 'Loading transactions...'; } try { const transRef = query(ref(db, `transactions/${currentUser.uid}`), limitToLast(limit)); const s = await get(transRef); const transactions = s.val() || {}; const sortedT = Object.values(transactions).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)); removePlaceholders(elements.recentTransactionsList); elements.recentTransactionsList.innerHTML = ''; if (sortedT.length > 0) { if (elements.noTransactionsMessage) elements.noTransactionsMessage.style.display = 'none'; sortedT.forEach(t => { const item = document.createElement('div'); item.className = 'custom-card p-2 mb-2 d-flex justify-content-between align-items-center'; const isCr = t.amount > 0; const amt = `${isCr ? '+' : ''}₹${Math.abs(t.amount || 0).toFixed(2)}`; const time = t.timestamp ? new Date(t.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'N/A'; item.innerHTML = `<div><div class="small fw-bold">${t.description || t.type || 'Txn'}</div><div class="small text-secondary">${time}</div></div><div class="fw-bold ${isCr ? 'text-success' : 'text-danger'}">${amt}</div>`; elements.recentTransactionsList.appendChild(item); }); } else if (elements.noTransactionsMessage) { elements.noTransactionsMessage.style.display = 'block'; elements.noTransactionsMessage.textContent = 'No recent transactions.'; } } catch (e) { console.error("Transactions load failed:", e); removePlaceholders(elements.recentTransactionsList); elements.recentTransactionsList.innerHTML = '<p class="text-danger tc">Could not load transactions.</p>'; if (elements.noTransactionsMessage) elements.noTransactionsMessage.style.display = 'none'; } }
-        function handleWithdrawClick() { if (!currentUser || !elements.withdrawModalInstance) return; const wc = userProfile.winningCash || 0; const minW = appSettings?.minWithdraw || 50; elements.minWithdrawAmount.textContent = minW; elements.withdrawModalBalance.textContent = `₹${wc.toFixed(2)}`; elements.withdrawAmountInput.value = ''; elements.withdrawAmountInput.min = minW; elements.withdrawMethodInput.value = userProfile.upiId || ''; clearStatusMessage(elements.withdrawStatusMessage); elements.withdrawModalInstance.show(); }
-        async function submitWithdrawRequestHandler() { if (!currentUser || !elements.withdrawModalInstance) return; const amt = parseFloat(elements.withdrawAmountInput.value); const mtd = elements.withdrawMethodInput.value.trim(); const wc = userProfile.winningCash || 0; const minW = appSettings?.minWithdraw || 50; clearStatusMessage(elements.withdrawStatusMessage); if (isNaN(amt) || amt <= 0) { showStatusMessage(elements.withdrawStatusMessage, 'Invalid amount.', 'warning'); return; } if (amt < minW) { showStatusMessage(elements.withdrawStatusMessage, `Min withdraw ₹${minW}.`, 'warning'); return; } if (amt > wc) { showStatusMessage(elements.withdrawStatusMessage, 'Insufficient winning balance.', 'warning'); return; } if (!mtd) { showStatusMessage(elements.withdrawStatusMessage, 'Enter withdrawal method.', 'warning'); return; } elements.submitWithdrawRequestBtn.disabled = true; elements.submitWithdrawRequestBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sending...'; let transactionCommitted = false; try { const uRef = ref(db, `users/${currentUser.uid}`); const txResult = await runTransaction(uRef, (prof) => { if (prof) { if ((prof.winningCash || 0) >= amt) { prof.winningCash = (prof.winningCash || 0) - amt; return prof; } else { throw new Error("Insufficient winning balance (Tx)."); } } else { throw new Error("Profile missing (Tx)."); } }); if (!txResult.committed) { throw new Error("Failed to update balance. Please try again."); } transactionCommitted = true; const wrRef = ref(db, 'withdrawals'); const newReq = { userId: currentUser.uid, userName: userProfile.displayName || currentUser.email, amount: amt, methodDetails: { methodName: mtd.includes('@') ? 'UPI' : 'Bank/Other', accountInfo: mtd }, status: 'pending', requestTimestamp: serverTimestamp(), userEmail: currentUser.email || 'N/A' }; const newWithdrawalRef = await push(wrRef, newReq); await recordTransaction(currentUser.uid, 'withdraw_request', -amt, `Withdrawal Request to ${mtd}`, { withdrawalId: newWithdrawalRef.key }); showStatusMessage(elements.withdrawStatusMessage, 'Request submitted successfully!', 'success', false); setTimeout(() => { if (elements.withdrawModalInstance) elements.withdrawModalInstance.hide(); }, 2500); if (currentSectionId === 'wallet-section') loadRecentTransactions(); } catch (e) { console.error("Withdraw error:", e); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}`, 'danger'); if (transactionCommitted) { console.warn("Attempting to refund winning cash..."); const uRef = ref(db, `users/${currentUser.uid}`); try { await runTransaction(uRef, (prof) => { if (prof) { prof.winningCash = (prof.winningCash || 0) + amt; } return prof; }); await recordTransaction(currentUser.uid, 'withdraw_failed_refund', amt, `Refund Failed Withdrawal Request`); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}. Amount refunded.`, 'danger'); } catch (refundError) { console.error("CRITICAL: FAILED TO REFUND WINNING CASH!", refundError); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}. CRITICAL: Failed to refund amount! Contact support.`, 'danger', false); } } } finally { elements.submitWithdrawRequestBtn.disabled = false; elements.submitWithdrawRequestBtn.innerHTML = 'Submit Request'; } }
+        async function loadRecentTransactions() { if (!currentUser || !elements.recentTransactionsList) return; const limit = 5; elements.recentTransactionsList.innerHTML = ''; elements.recentTransactionsList.classList.add('placeholder-glow'); for (let i = 0; i < 3; i++) elements.recentTransactionsList.innerHTML += `<div class="custom-card p-2 mb-2 placeholder-glow"><div class="d-flex justify-content-between"><span class="placeholder col-5 h-16"></span><span class="placeholder col-3 h-16"></span></div><div class="small text-secondary mt-1"><span class="placeholder col-6 h-14"></span></div></div>`; if (elements.noTransactionsMessage) { elements.noTransactionsMessage.style.display = 'block'; elements.noTransactionsMessage.textContent = 'Loading transactions...'; } try { const transRef = query(ref(db, `transactions/${currentUser.uid}`), limitToLast(limit)); const s = await get(transRef); const transactions = s.val() || {}; const sortedT = Object.values(transactions).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)); removePlaceholders(elements.recentTransactionsList); elements.recentTransactionsList.innerHTML = ''; if (sortedT.length > 0) { if (elements.noTransactionsMessage) elements.noTransactionsMessage.style.display = 'none'; sortedT.forEach(t => { const item = document.createElement('div'); item.className = 'custom-card p-2 mb-2 d-flex justify-content-between align-items-center'; const isCr = t.amount > 0; const amt = `${isCr ? '+' : ''}₹${Math.abs(t.amount || 0).toFixed(2)}`; const time = t.timestamp ? new Date(t.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'N/A'; item.innerHTML = `<div><div class="small fw-bold">${t.description || t.type || 'Txn'}</div><div class="small text-secondary">${time}</div></div><div class="fw-bold ${isCr ? 'text-success' : 'text-danger'}">${amt}</div>`; const rc = getRedeemCode(t); if (rc) { item.classList.add('flex-wrap'); item.insertAdjacentHTML('beforeend', redeemBoxHtml(rc)); } elements.recentTransactionsList.appendChild(item); }); } else if (elements.noTransactionsMessage) { elements.noTransactionsMessage.style.display = 'block'; elements.noTransactionsMessage.textContent = 'No recent transactions.'; } } catch (e) { console.error("Transactions load failed:", e); removePlaceholders(elements.recentTransactionsList); elements.recentTransactionsList.innerHTML = '<p class="text-danger tc">Could not load transactions.</p>'; if (elements.noTransactionsMessage) elements.noTransactionsMessage.style.display = 'none'; } }
+        function handleWithdrawClick() { if (!currentUser || !elements.withdrawModalInstance) return; const wc = userProfile.winningCash || 0; const minW = appSettings?.minWithdraw || 50; elements.minWithdrawAmount.textContent = minW; elements.withdrawModalBalance.textContent = `₹${wc.toFixed(2)}`; elements.withdrawAmountInput.value = ''; elements.withdrawAmountInput.min = minW; elements.withdrawMethodInput.value = userProfile.upiId || ''; const wdBank = document.getElementById('wdViaBank'); if (wdBank) wdBank.checked = true; syncWithdrawVia(); clearStatusMessage(elements.withdrawStatusMessage); elements.withdrawModalInstance.show(); }
+        function syncWithdrawVia() { const redeem = document.getElementById('wdViaRedeem')?.checked; const g = document.getElementById('withdrawMethodGroup'), n = document.getElementById('wdRedeemNote'); if (g) g.style.display = redeem ? 'none' : ''; if (n) n.style.display = redeem ? '' : 'none'; const em = document.getElementById('wdRedeemEmail'); if (redeem && em && !em.value) em.value = (currentUser && currentUser.email) || ''; }
+        document.addEventListener('change', (e) => { if (e.target && e.target.name === 'wdVia') syncWithdrawVia(); });
+        async function submitWithdrawRequestHandler() { if (!currentUser || !elements.withdrawModalInstance) return; const amt = parseFloat(elements.withdrawAmountInput.value); const isRedeem = !!document.getElementById('wdViaRedeem')?.checked; const redeemEmail = (document.getElementById('wdRedeemEmail')?.value || '').trim(); if (isRedeem && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(redeemEmail)) { showStatusMessage(elements.withdrawStatusMessage, 'Please enter a valid email for your redeem code.', 'warning'); return; } const mtd = isRedeem ? `Redeem Code (${redeemEmail})` : elements.withdrawMethodInput.value.trim(); const wc = userProfile.winningCash || 0; const minW = appSettings?.minWithdraw || 50; clearStatusMessage(elements.withdrawStatusMessage); if (isNaN(amt) || amt <= 0) { showStatusMessage(elements.withdrawStatusMessage, 'Invalid amount.', 'warning'); return; } if (amt < minW) { showStatusMessage(elements.withdrawStatusMessage, `Min withdraw ₹${minW}.`, 'warning'); return; } if (amt > wc) { showStatusMessage(elements.withdrawStatusMessage, 'Insufficient winning balance.', 'warning'); return; } if (!mtd) { showStatusMessage(elements.withdrawStatusMessage, 'Enter withdrawal method.', 'warning'); return; } elements.submitWithdrawRequestBtn.disabled = true; elements.submitWithdrawRequestBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sending...'; let transactionCommitted = false; try { const uRef = ref(db, `users/${currentUser.uid}`); const txResult = await runTransaction(uRef, (prof) => { if (prof) { if ((prof.winningCash || 0) >= amt) { prof.winningCash = (prof.winningCash || 0) - amt; return prof; } else { throw new Error("Insufficient winning balance (Tx)."); } } else { throw new Error("Profile missing (Tx)."); } }); if (!txResult.committed) { throw new Error("Failed to update balance. Please try again."); } transactionCommitted = true; const wrRef = ref(db, 'withdrawals'); const newReq = { userId: currentUser.uid, userName: userProfile.displayName || currentUser.email, amount: amt, methodDetails: { methodName: isRedeem ? 'Redeem Code' : (mtd.includes('@') ? 'UPI' : 'Bank/Other'), accountInfo: mtd, ...(isRedeem ? { email: redeemEmail } : {}) }, ...(isRedeem ? { isRedeemCode: true, redeemEmail } : {}), status: 'pending', requestTimestamp: serverTimestamp(), userEmail: currentUser.email || 'N/A' }; const newWithdrawalRef = await push(wrRef, newReq); await recordTransaction(currentUser.uid, 'withdraw_request', -amt, `Withdrawal Request to ${mtd}`, { withdrawalId: newWithdrawalRef.key }); showStatusMessage(elements.withdrawStatusMessage, 'Request submitted successfully!', 'success', false); setTimeout(() => { if (elements.withdrawModalInstance) elements.withdrawModalInstance.hide(); }, 2500); if (currentSectionId === 'wallet-section') loadRecentTransactions(); } catch (e) { console.error("Withdraw error:", e); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}`, 'danger'); if (transactionCommitted) { console.warn("Attempting to refund winning cash..."); const uRef = ref(db, `users/${currentUser.uid}`); try { await runTransaction(uRef, (prof) => { if (prof) { prof.winningCash = (prof.winningCash || 0) + amt; } return prof; }); await recordTransaction(currentUser.uid, 'withdraw_failed_refund', amt, `Refund Failed Withdrawal Request`); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}. Amount refunded.`, 'danger'); } catch (refundError) { console.error("CRITICAL: FAILED TO REFUND WINNING CASH!", refundError); showStatusMessage(elements.withdrawStatusMessage, `Error: ${e.message}. CRITICAL: Failed to refund amount! Contact support.`, 'danger', false); } } } finally { elements.submitWithdrawRequestBtn.disabled = false; elements.submitWithdrawRequestBtn.innerHTML = 'Submit Request'; } }
         async function handleMatchDetailsClick(event) { if (!elements.matchDetailsModalInstance) return; const tId = event.currentTarget.dataset.tournamentId; if (!tId) return; elements.matchDetailsModalTitle.textContent = 'Loading...'; elements.matchDetailsModalBody.innerHTML = '<div class="tc p-5"><div class="spinner-border spinner-border-sm"></div></div>'; elements.matchDetailsModalInstance.show(); try { const tRef = ref(db, `tournaments/${tId}`); const s = await get(tRef); if (s.exists()) { const t = s.val(); const gName = appSettings.games?.[t.gameId]?.name || t.gameId || 'N/A'; const sTimeLoc = t.startTime ? new Date(t.startTime).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short'}) : 'TBA'; let pDistHTML = ''; if (t.prizeDistribution) { let fmtDist = ''; if (typeof t.prizeDistribution === 'object') { fmtDist = Object.entries(t.prizeDistribution).map(([rank, prize]) => `Rank ${rank}: ₹${prize}`).join('\n'); } else { fmtDist = String(t.prizeDistribution).replace(/\\n/g, '\n'); } pDistHTML = `<h5>Prize Distribution:</h5><pre>${fmtDist}</pre>`; } const desc = t.description || 'Standard rules apply.'; const fmtDesc = desc.replace(/\n/g, '<br>'); elements.matchDetailsModalTitle.textContent = t.name || 'Match Details'; elements.matchDetailsModalBody.innerHTML = `<p><strong>Game:</strong> ${gName}</p><p><strong>Mode:</strong> ${t.mode || 'N/A'}</p><p><strong>Map:</strong> ${t.map || 'N/A'}</p><p><strong>Starts:</strong> ${sTimeLoc}</p><hr><p><strong>Entry:</strong> ${t.entryFee > 0 ? `₹${t.entryFee}` : 'Free'}</p><p><strong>Prize:</strong> ₹${t.prizePool || 0}</p><p><strong>Per Kill:</strong> ₹${t.perKillPrize || 0}</p><p><strong>Max Players:</strong> ${t.maxPlayers > 0 ? t.maxPlayers : 'Unlimited'}</p><hr><h5>Rules:</h5><div style="white-space: pre-wrap; line-height: 1.6;">${fmtDesc}</div>${pDistHTML}`; } else elements.matchDetailsModalBody.innerHTML = '<p class="text-danger">Details not found.</p>'; } catch (e) { console.error("Details load failed:", e); elements.matchDetailsModalBody.innerHTML = '<p class="text-danger">Error loading details.</p>'; } }
         async function handleIdPasswordClick(event) { if (!elements.idPasswordModalInstance) return; const tId = event.currentTarget.dataset.tournamentId; if (!tId) return; if (!currentUser || !userProfile?.joinedTournaments?.[tId]) { alert("Join the tournament first or refresh the page."); return; } elements.roomIdDisplay.innerHTML = '<span class="placeholder col-6"></span>'; elements.roomPasswordDisplay.innerHTML = '<span class="placeholder col-6"></span>'; elements.idPasswordModalInstance.show(); try { const tournamentRef = ref(db, `tournaments/${tId}`); const s = await get(tournamentRef); removePlaceholders(elements.roomIdDisplay.closest('.placeholder-glow')); removePlaceholders(elements.roomPasswordDisplay.closest('.placeholder-glow')); if (s.exists()) { const tournamentData = s.val(); if (tournamentData.showIdPass) { elements.roomIdDisplay.textContent = tournamentData.roomId || 'Not updated yet'; elements.roomPasswordDisplay.textContent = tournamentData.roomPassword || 'Not updated yet'; } else { elements.roomIdDisplay.textContent = 'Hidden by Admin'; elements.roomPasswordDisplay.textContent = 'Hidden by Admin'; } } else { elements.roomIdDisplay.textContent = 'Not Found'; elements.roomPasswordDisplay.textContent = 'Not Found'; } } catch (e) { console.error("ID/Pass fetch error:", e); removePlaceholders(elements.roomIdDisplay.closest('.placeholder-glow')); removePlaceholders(elements.roomPasswordDisplay.closest('.placeholder-glow')); elements.roomIdDisplay.textContent = 'Error'; elements.roomPasswordDisplay.textContent = 'Error'; alert("Error loading ID/Password."); } }
         async function handlePolicyClick(event) { if (!elements.policyModalInstance) return; event.preventDefault(); const target = event.currentTarget; const policyType = target.dataset.policy; if (!policyType) return; let title = '', modalBodyContent = '<div class="text-center p-5"><div class="spinner-border spinner-border-sm"></div></div>'; elements.policyModalBody.innerHTML = modalBodyContent; switch (policyType) { case 'privacy': title = 'Privacy Policy'; modalBodyContent = appSettings.policyPrivacy || 'Content not available.'; break; case 'terms': title = 'Terms and Conditions'; modalBodyContent = appSettings.policyTerms || 'Content not available.'; break; case 'refund': title = 'Refund and Cancellation'; modalBodyContent = appSettings.policyRefund || 'Content not available.'; break; case 'fairPlay': title = 'Fair Play Policy'; modalBodyContent = appSettings.policyFairPlay || 'Content not available.'; break; case 'refer': title = 'Refer & Earn'; if (!currentUser) { alert("Login to view referral."); return; } const refCode = userProfile.referralCode || 'N/A'; const referralBonus = appSettings.referralBonus || 5; modalBodyContent = `<div class="text-center"><h4>Refer Friends!</h4><p class="text-secondary">Share code & earn!</p><div class="my-4 p-3" style="background: var(--primary-bg); border-radius: 8px;"><p class="small text-secondary mb-1">Your Code:</p><h3 class="text-accent referral-code" id="referralCodeDisplay">${refCode}</h3><div class="mt-3"><button class="btn btn-sm btn-custom btn-custom-secondary me-2 copy-btn" data-target="#referralCodeDisplay"><i class="bi bi-clipboard"></i> Copy</button><button class="btn btn-sm btn-custom btn-custom-secondary" id="shareReferralBtn"><i class="bi bi-share-fill"></i> Share</button></div></div><p class="mt-3 small text-secondary">Get ₹${referralBonus} when your friend joins using your code, and they get a signup bonus!</p></div>`; break; default: title = 'Info'; modalBodyContent = '<p>Content unavailable.</p>'; } elements.policyModalTitle.textContent = title; if (typeof modalBodyContent === 'string' && policyType !== 'refer') { elements.policyModalBody.innerHTML = modalBodyContent.replace(/\n/g, '<br>'); } else { elements.policyModalBody.innerHTML = modalBodyContent; } elements.policyModalInstance.show(); }
@@ -1683,19 +1721,49 @@ https://adixclash.wuaze.com/?i=1`;
             window.open(whatsappUrl, '_blank');
         }
         
+        // ===== Redeem code in history =====
+        function getRedeemCode(t) {
+            if (!t) return '';
+            if (t.redeemCode) return String(t.redeemCode);
+            const m = /(?:redeem\s*code|gift\s*code|code)\s*[:\-]\s*([A-Za-z0-9][A-Za-z0-9\-_]{3,})/i.exec(t.description || '');
+            return m ? m[1] : '';
+        }
+        function redeemBoxHtml(code) {
+            const c = String(code).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            return `<div class="w-100 mt-2 p-3 rounded text-center" style="background:rgba(46,230,107,.08);border:1px dashed rgba(46,230,107,.6)">
+                <div class="fw-bold mb-2" style="color:#2ee66b"><i class="bi bi-gift-fill"></i> Your Redeem Code</div>
+                <div style="font-family:monospace;font-size:1.25rem;letter-spacing:.08em;word-break:break-all;user-select:all;-webkit-user-select:all" class="mb-2">${c}</div>
+                <button type="button" class="btn btn-sm btn-primary w-100" data-copy="${c}"><i class="bi bi-clipboard"></i> Copy</button>
+            </div>`;
+        }
+        document.addEventListener('click', async (e) => {
+            const b = e.target.closest && e.target.closest('[data-copy]');
+            if (!b) return;
+            const text = b.dataset.copy; let ok = false;
+            try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
+                const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+                try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+            }
+            b.innerHTML = ok ? '<i class="bi bi-check2"></i> Copied' : 'Press and hold to copy';
+            setTimeout(() => { b.innerHTML = '<i class="bi bi-clipboard"></i> Copy'; }, 2000);
+        });
+
         // ===== My Stats & History =====
         const escH = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const rs = (n) => '₹' + (Number(n) || 0).toFixed(2);
         const txLabel = {
             deposit: 'Deposit', signup_bonus: 'Welcome Bonus', tournament_join: 'Entry Fee',
-            join_failed_refund: 'Refund', withdraw_request: 'Withdrawal', withdraw_failed_refund: 'Withdrawal Refund'
+            join_failed_refund: 'Refund', withdraw_request: 'Withdrawal', redeem_code: 'Redeem Code', winning: 'Prize Won', refund: 'Refund', withdraw_failed_refund: 'Withdrawal Refund'
         };
 
-        async function loadMatchHistory() {
-            if (!currentUser || !elements.matchHistoryModalInstance) return;
-            const body = elements.matchHistoryBodyEl;
-            body.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-accent"></div><p class="mt-2 text-secondary">Loading stats...</p></div>';
-            elements.matchHistoryModalInstance.show();
+        function loadMatchHistory() { showSection('earnings-section'); }
+        async function loadHistoryPage() {
+            if (!currentUser) return;
+            const body = document.getElementById('historyPageBody');
+            if (body) await renderHistoryInto(body);
+        }
+        async function renderHistoryInto(body) {
+            body.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-accent"></div><p class="mt-2 text-secondary">Loading history...</p></div>';
             try {
                 const uid = currentUser.uid;
                 const [histSnap, txSnap] = await Promise.all([
@@ -1720,17 +1788,17 @@ https://adixclash.wuaze.com/?i=1`;
                 const refunds = txs.filter(t => /refund/i.test(t.type || '') && !/^withdraw/i.test(t.type || ''));
                 const totalRefunds = refunds.reduce((sum, t) => sum + Math.abs(Number(t.amount) || 0), 0);
                 const net = totalEarnings + totalRefunds - totalEntryFees;
-                const moneyTx = txs.filter(t => /deposit|withdraw/i.test(t.type || ''));
+                const moneyTx = txs.filter(t => /deposit|withdraw|redeem/i.test(t.type || '') || getRedeemCode(t));
 
                 const stat = (label, value, cls = '') => `<div class="col-6 col-md-4"><div class="custom-card text-center py-3 mb-0 h-100"><span class="text-secondary small d-block">${label}</span><strong class="h5 ${cls}">${value}</strong></div></div>`;
                 const empty = (msg) => `<p class="text-center text-secondary p-4 mb-0">${msg}</p>`;
                 const txRow = (t) => {
                     const amt = Number(t.amount) || 0;
-                    return `<div class="custom-card d-flex justify-content-between align-items-center py-2 mb-2">
-                        <div><strong class="d-block">${escH(txLabel[t.type] || t.type || 'Transaction')}</strong>
+                    return `<div class="custom-card d-flex flex-wrap justify-content-between align-items-center py-2 mb-2">
+                        <div><strong class="d-block">${escH(txLabel[t.type] || String(t.type || 'Transaction').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()))}</strong>
                         <span class="small text-secondary">${escH(t.description || '')}</span>
                         <span class="small text-secondary d-block">${t.timestamp ? formatFullDateTime(t.timestamp) : ''}</span></div>
-                        <strong class="${amt >= 0 ? 'text-success' : 'text-danger'}">${amt >= 0 ? '+' : '-'}${rs(Math.abs(amt))}</strong></div>`;
+                        <strong class="${amt >= 0 ? 'text-success' : 'text-danger'}">${amt >= 0 ? '+' : '-'}${rs(Math.abs(amt))}</strong>${getRedeemCode(t) ? redeemBoxHtml(getRedeemCode(t)) : ''}</div>`;
                 };
 
                 const matchesHtml = matches.length ? matches.map(m => `
@@ -1755,9 +1823,10 @@ https://adixclash.wuaze.com/?i=1`;
                         <span class="small text-secondary d-block mt-1">Fee ${rs(t.entryFee ?? t.fee)}</span></div>
                     </div>`).join('') : empty('No pending matches.');
 
-                const tabs = [['m', `Matches (${totalMatches})`, matchesHtml], ['p', `Pending (${pending.length})`, pendingHtml],
+                const tabs = [['t', `All History (${txs.length})`, txs.length ? txs.map(txRow).join('') : empty('No history yet.')],
+                    ['m', `Matches (${totalMatches})`, matchesHtml], ['p', `Pending (${pending.length})`, pendingHtml],
                     ['r', `Refunds (${refunds.length})`, refunds.length ? refunds.map(txRow).join('') : empty('No refunds yet.')],
-                    ['t', 'Transactions', moneyTx.length ? moneyTx.map(txRow).join('') : empty('No deposits or withdrawals yet.')]];
+                    ['d', 'Deposits & Withdrawals', moneyTx.length ? moneyTx.map(txRow).join('') : empty('No deposits or withdrawals yet.')]];
 
                 body.innerHTML = `
                     <div class="row g-2 mb-3">
@@ -2035,11 +2104,24 @@ https://adixclash.wuaze.com/?i=1`;
                 };
                 playBackgroundMusic();
 
+                let audioCtx = null;
+                const playTap = () => {
+                    try {
+                        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                        if (audioCtx.state === 'suspended') audioCtx.resume();
+                        const t = audioCtx.currentTime, gain = audioCtx.createGain();
+                        gain.connect(audioCtx.destination);
+                        gain.gain.setValueAtTime(0.0001, t);
+                        gain.gain.exponentialRampToValueAtTime(0.16, t + 0.008);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+                        [[784, 0], [1175, 0.045]].forEach(([f, d]) => {
+                            const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f, t + d);
+                            o.connect(gain); o.start(t + d); o.stop(t + d + 0.1);
+                        });
+                    } catch (e) { console.log('Tap sound error:', e); }
+                };
                 document.body.addEventListener('click', (event) => {
-                    if (event.target.closest('button, a, .game-card, .interactive-list-item')) {
-                        clickSound.currentTime = 0;
-                        clickSound.play().catch(e => console.log("Click sound error:", e));
-                    }
+                    if (event.target.closest('button, a, .game-card, .interactive-list-item')) playTap();
                 });
             }
         }
